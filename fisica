@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini-Simposio de Física 2026 · UNJBG</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ── TOKENS ─────────────────────────────── */
+:root{
+  --bg:      #0c1220;
+  --bg-alt:  #101a2c;
+  --panel:   #142035;
+  --ink:     #f6f4ef;
+  --ink-dim: #b7c0d1;
+  --ink-mut: #7c8aa0;
+  --accent:  #e6a83c;
+  --accent-hi:#f4c169;
+  --line:    rgba(255,255,255,0.10);
+  --line-ac: rgba(230,168,60,0.35);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--ink-dim);
+  font-size:18px;
+  line-height:1.65;
+}
+a{color:inherit;text-decoration:none;}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;color:var(--ink);}
+
+/* ── NAV ─────────────────────────────────── */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(12,18,32,0.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{
+  max-width:1200px;margin:0 auto;
+  padding:0 32px;height:76px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.brand{display:flex;flex-direction:column;line-height:1.25;}
+.brand-name{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;color:var(--ink);}
+.brand-tag{font-size:0.82rem;font-weight:500;color:var(--accent);}
+.nav-links{display:flex;gap:32px;}
+.nav-links a{font-size:1rem;font-weight:600;color:var(--ink-dim);transition:color .18s;}
+.nav-links a:hover{color:var(--ink);}
+.nav-btn{
+  font-size:0.95rem;font-weight:700;
+  background:var(--accent);color:#1a1206;
+  padding:12px 24px;border-radius:6px;
+  white-space:nowrap;transition:background .18s;
+}
+.nav-btn:hover{background:var(--accent-hi);}
+
+/* ── HERO ─────────────────────────────────── */
+#hero{
+  padding:80px 32px 64px;
+  text-align:center;
+  max-width:1000px;margin:0 auto;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:0.95rem;font-weight:600;color:var(--accent);
+  border:1px solid var(--line-ac);border-radius:999px;
+  padding:8px 20px;margin-bottom:32px;
+}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.8s ease-in-out infinite;flex-shrink:0;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+
+.hero-title{
+  font-size:clamp(2.6rem,6.5vw,4.6rem);
+  font-weight:700;line-height:1.05;letter-spacing:-0.01em;
+}
+.hero-sub{
+  margin-top:20px;
+  font-size:clamp(1.05rem,1.6vw,1.25rem);
+  font-weight:500;color:var(--ink-dim);
+  max-width:56ch;margin-left:auto;margin-right:auto;
+}
+.hero-orgs{
+  margin-top:14px;
+  font-size:1rem;font-weight:600;color:var(--accent);
+}
+
+.countdown{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:14px;margin-top:44px;
+}
+.cd{
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:20px 26px;min-width:96px;text-align:center;
+}
+.cd-n{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.9rem,4vw,2.8rem);font-weight:700;color:var(--accent);line-height:1;display:block;}
+.cd-l{margin-top:6px;font-size:0.85rem;font-weight:600;color:var(--ink-mut);}
+
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:40px;}
+.btn-solid{
+  font-size:1.02rem;font-weight:700;
+  padding:16px 32px;border-radius:8px;
+  background:var(--accent);color:#1a1206;
+  border:1px solid var(--accent);
+  transition:background .2s;
+}
+.btn-solid:hover{background:var(--accent-hi);}
+.btn-out{
+  font-size:1.02rem;font-weight:700;
+  padding:16px 32px;border-radius:8px;
+  background:transparent;color:var(--ink);
+  border:1px solid var(--line);
+  transition:border-color .2s,color .2s;
+}
+.btn-out:hover{border-color:var(--accent);color:var(--accent);}
+
+.hero-stats{
+  display:flex;justify-content:center;gap:56px;flex-wrap:wrap;
+  margin-top:56px;padding-top:36px;border-top:1px solid var(--line);
+}
+.stat-n{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;color:var(--ink);line-height:1;}
+.stat-l{margin-top:6px;font-size:0.9rem;font-weight:600;color:var(--ink-mut);}
+
+/* ── SECTION SHELL ───────────────────────── */
+.sec{max-width:1100px;margin:0 auto;padding:88px 32px;}
+.bg-alt{background:var(--bg-alt);}
+.sec-lbl{font-size:1rem;font-weight:700;color:var(--accent);margin-bottom:12px;}
+.sec-h{font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:700;line-height:1.15;margin-bottom:14px;}
+.sec-sub{font-size:1.08rem;font-weight:500;color:var(--ink-mut);max-width:62ch;margin-bottom:48px;}
+
+/* ── PROGRAMA ────────────────────────────── */
+.prog{border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.prog-row{
+  display:grid;grid-template-columns:150px 1fr auto;
+  gap:20px;padding:24px 28px;
+  border-bottom:1px solid var(--line);align-items:center;
+}
+.prog-row:last-child{border-bottom:none;}
+.prog-row.hl{background:var(--panel);}
+.prog-time{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;color:var(--accent);}
+.prog-ttl{font-size:1.08rem;font-weight:700;color:var(--ink);}
+.prog-who{font-size:0.98rem;font-weight:500;color:var(--ink-mut);margin-top:4px;}
+.prog-tag{
+  font-size:0.85rem;font-weight:700;color:var(--accent);
+  border:1px solid var(--line-ac);border-radius:999px;
+  padding:6px 14px;white-space:nowrap;
+}
+
+/* ── PONENTES ────────────────────────────── */
+.speakers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.spk{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:32px 28px;
+}
+.spk-av{
+  width:56px;height:56px;border-radius:50%;
+  background:rgba(230,168,60,0.14);border:1px solid var(--line-ac);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.3rem;color:var(--accent);
+  margin-bottom:18px;
+}
+.spk-name{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;color:var(--ink);margin-bottom:4px;}
+.spk-inst{font-size:0.95rem;font-weight:500;color:var(--ink-mut);line-height:1.5;}
+.spk-topic{
+  margin-top:16px;padding-top:16px;border-top:1px solid var(--line);
+  font-size:0.95rem;font-weight:600;color:var(--ink-dim);line-height:1.5;
+}
+
+/* ── ACCESO / INFO ───────────────────────── */
+.acc-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+.info-tbl{display:flex;flex-direction:column;}
+.ir{display:grid;grid-template-columns:0.8fr 1.2fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline;}
+.ir:last-child{border-bottom:none;}
+.irk{font-size:0.92rem;font-weight:700;color:var(--accent);}
+.irv{font-size:1.03rem;font-weight:500;color:var(--ink);}
+.irv a{color:var(--accent);font-weight:700;}
+.irv a:hover{color:var(--accent-hi);}
+
+.org-list{display:flex;flex-direction:column;gap:16px;margin-top:28px;}
+.org{display:flex;gap:14px;align-items:flex-start;}
+.org-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:9px;}
+.org p{font-size:1.03rem;font-weight:500;color:var(--ink-dim);}
+.org strong{color:var(--ink);font-weight:700;}
+
+/* ── FOOTER ──────────────────────────────── */
+footer{border-top:1px solid var(--line);}
+.foot-in{
+  max-width:1100px;margin:0 auto;padding:48px 32px;
+  display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;
+}
+.foot-name{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;color:var(--ink);}
+.foot-org{font-size:0.98rem;font-weight:500;color:var(--ink-mut);}
+.foot-mail a{color:var(--accent);font-weight:700;}
+
+/* ── RESPONSIVE ──────────────────────────── */
+@media(max-width:900px){
+  .nav-links{display:none;}
+  .speakers{grid-template-columns:1fr 1fr;}
+  .acc-grid{grid-template-columns:1fr;gap:40px;}
+  .prog-row{grid-template-columns:1fr;gap:8px;}
+  .prog-tag{justify-self:start;}
+}
+@media(max-width:600px){
+  .speakers{grid-template-columns:1fr;}
+  .hero-stats{gap:32px;}
+  body{font-size:17px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="nav-in">
+    <div class="brand">
+      <div class="brand-name">Mini-Simposio de Física</div>
+      <div class="brand-tag">UNJBG · 2026</div>
+    </div>
+    <div class="nav-links">
+      <a href="#programa">Programa</a>
+      <a href="#ponentes">Ponentes</a>
+      <a href="#acceso">Acceso</a>
+    </div>
+    <a class="nav-btn" href="https://meet.google.com/mqb-fayy-scm?authuser=2" target="_blank" rel="noopener">Unirse</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="eyebrow"><span class="dot"></span>9 de septiembre de 2026 · Virtual</div>
+
+  <h1 class="hero-title">Mini-Simposio de Física</h1>
+  <p class="hero-sub">Seis conferencias invitadas con investigadores de México, Chile, Brasil y España, transmitidas en vivo por Google Meet.</p>
+  <p class="hero-orgs">GEM · ERMADES · Comité de Investigación – ESFI, UNJBG</p>
+
+  <div class="countdown">
+    <div class="cd"><span class="cd-n" id="cd-d">--</span><span class="cd-l">Días</span></div>
+    <div class="cd"><span class="cd-n" id="cd-h">--</span><span class="cd-l">Horas</span></div>
+    <div class="cd"><span class="cd-n" id="cd-m">--</span><span class="cd-l">Minutos</span></div>
+    <div class="cd"><span class="cd-n" id="cd-s">--</span><span class="cd-l">Segundos</span></div>
+  </div>
+
+  <div class="hero-btns">
+    <a class="btn-solid" href="https://meet.google.com/mqb-fayy-scm?authuser=2" target="_blank" rel="noopener">Unirse por Google Meet</a>
+    <a class="btn-out" href="#programa">Ver programa</a>
+  </div>
+
+  <div class="hero-stats">
+    <div><div class="stat-n">6</div><div class="stat-l">Ponentes</div></div>
+    <div><div class="stat-n">4</div><div class="stat-l">Países</div></div>
+    <div><div class="stat-n">15:00–19:20</div><div class="stat-l">Horario (PET)</div></div>
+    <div><div class="stat-n">Gratis</div><div class="stat-l">Sin costo</div></div>
+  </div>
+</section>
+
+<hr style="border:none;border-top:1px solid var(--line);">
+
+<!-- ═══ PROGRAMA ═══ -->
+<section id="programa" class="bg-alt">
+<div class="sec">
+  <div class="sec-lbl">9 de septiembre</div>
+  <h2 class="sec-h">Programa</h2>
+  <p class="sec-sub">Hora de Perú (UTC-5). Todas las charlas son virtuales, por Google Meet.</p>
+
+  <div class="prog">
+    <div class="prog-row">
+      <div class="prog-time">15:00 – 15:05</div>
+      <div><div class="prog-ttl">Apertura institucional e inauguración</div><div class="prog-who">UNJBG · Facultad de Ciencias · Escuela de Física</div></div>
+      <div class="prog-tag">Apertura</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-time">15:05 – 15:45</div>
+      <div><div class="prog-ttl">Diseño racional de candidatos a fármaco para enfermedades multifactoriales</div><div class="prog-who">Prof. Dra. Annia Galano · Universidad Autónoma Metropolitana, México</div></div>
+      <div class="prog-tag">Charla</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-time">15:50 – 16:30</div>
+      <div><div class="prog-ttl">When Chirality Meets Frustration: From Artificial Spin Ice to Emergent Topological Dynamics</div><div class="prog-who">Dr. Pablo Iván Díaz Riquelme · Universidad de La Frontera, Chile</div></div>
+      <div class="prog-tag">Charla</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-time">16:30 – 17:10</div>
+      <div><div class="prog-ttl">Dinámica Molecular Ab Initio: de los fundamentos a la simulación de nanomateriales</div><div class="prog-who">Victor José Ramírez Rivera · São Paulo State University (UNESP), Brasil</div></div>
+      <div class="prog-tag">Charla</div>
+    </div>
+    <div class="prog-row hl">
+      <div class="prog-time">17:10 – 17:20</div>
+      <div><div class="prog-ttl">Pausa técnica</div></div>
+      <div class="prog-tag">Pausa</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-time">17:20 – 18:00</div>
+      <div><div class="prog-ttl">Interacciones electrón-fonón y por qué son importantes para el transporte electrónico</div><div class="prog-who">Fredy Mamani Gonzalo · São Paulo State University (UNESP), Brasil</div></div>
+      <div class="prog-tag">Charla</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-time">18:00 – 18:40</div>
+      <div><div class="prog-ttl">Metal Free, Light-Promoted Difunctionalization of Unactivated Alkenes: A DFT Study</div><div class="prog-who">Ana Beatriz Rocha Guimarães · Universitat Rovira i Virgili / ICIQ, España</div></div>
+      <div class="prog-tag">Charla</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-time">18:40 – 19:10</div>
+      <div><div class="prog-ttl">Computational Study of the Electronic and Mechanical Properties of 2D α-, β- and γ-Phosphorene Allotropes via DFT</div><div class="prog-who">Thiago Ferreira Santos · Federal University of Pelotas, Brasil</div></div>
+      <div class="prog-tag">Charla</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-time">19:10 – 19:20</div>
+      <div><div class="prog-ttl">Agradecimientos y clausura</div><div class="prog-who">Decanato de la Facultad de Ciencias, UNJBG</div></div>
+      <div class="prog-tag">Clausura</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ PONENTES ═══ -->
+<section id="ponentes">
+<div class="sec">
+  <div class="sec-lbl">Charlas invitadas</div>
+  <h2 class="sec-h">Ponentes</h2>
+  <p class="sec-sub">Seis investigadores confirmados, de cuatro países.</p>
+
+  <div class="speakers">
+    <div class="spk">
+      <div class="spk-av">AG</div>
+      <div class="spk-name">Annia Galano</div>
+      <div class="spk-inst">Universidad Autónoma Metropolitana, Unidad Iztapalapa · México</div>
+      <div class="spk-topic">Diseño racional de candidatos a fármaco para enfermedades multifactoriales</div>
+    </div>
+    <div class="spk">
+      <div class="spk-av">PD</div>
+      <div class="spk-name">Pablo Iván Díaz Riquelme</div>
+      <div class="spk-inst">Universidad de La Frontera · Chile</div>
+      <div class="spk-topic">When Chirality Meets Frustration: From Artificial Spin Ice to Emergent Topological Dynamics</div>
+    </div>
+    <div class="spk">
+      <div class="spk-av">VR</div>
+      <div class="spk-name">Victor José Ramírez Rivera</div>
+      <div class="spk-inst">Modeling and Molecular Simulation Group, São Paulo State University (UNESP) · Brasil</div>
+      <div class="spk-topic">Dinámica Molecular Ab Initio: de los fundamentos a la simulación de nanomateriales</div>
+    </div>
+    <div class="spk">
+      <div class="spk-av">FM</div>
+      <div class="spk-name">Fredy Mamani Gonzalo</div>
+      <div class="spk-inst">Modeling and Molecular Simulation Group, São Paulo State University (UNESP) · Brasil</div>
+      <div class="spk-topic">Interacciones electrón-fonón y por qué son importantes para el transporte electrónico</div>
+    </div>
+    <div class="spk">
+      <div class="spk-av">AR</div>
+      <div class="spk-name">Ana Beatriz Rocha Guimarães</div>
+      <div class="spk-inst">Universitat Rovira i Virgili / ICIQ · España</div>
+      <div class="spk-topic">Metal Free, Light-Promoted Difunctionalization of Unactivated Alkenes: A DFT Study</div>
+    </div>
+    <div class="spk">
+      <div class="spk-av">TS</div>
+      <div class="spk-name">Thiago Ferreira Santos</div>
+      <div class="spk-inst">Post-Graduate Program in Physics, Federal University of Pelotas · Brasil</div>
+      <div class="spk-topic">Computational Study of the Electronic and Mechanical Properties of 2D α-, β- and γ-Phosphorene Allotropes via DFT</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ ACCESO ═══ -->
+<section id="acceso" class="bg-alt">
+<div class="sec">
+  <div class="sec-lbl">Información</div>
+  <h2 class="sec-h">Acceso y organización</h2>
+
+  <div class="acc-grid">
+    <div>
+      <div class="info-tbl">
+        <div class="ir"><span class="irk">Fecha</span><span class="irv">9 de septiembre de 2026</span></div>
+        <div class="ir"><span class="irk">Horario</span><span class="irv">15:00 – 19:20 (hora de Perú, UTC-5)</span></div>
+        <div class="ir"><span class="irk">Modalidad</span><span class="irv">Virtual</span></div>
+        <div class="ir"><span class="irk">Plataforma</span><span class="irv"><a href="https://meet.google.com/mqb-fayy-scm?authuser=2" target="_blank" rel="noopener">Unirse por Google Meet →</a></span></div>
+        <div class="ir"><span class="irk">Consultas</span><span class="irv"><a href="mailto:dnmt@unjbg.edu.pe">dnmt@unjbg.edu.pe</a></span></div>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:1.03rem;font-weight:500;color:var(--ink-dim);">Organiza la Universidad Nacional Jorge Basadre Grohmann, a través de la Facultad de Ciencias y la Escuela de Física, junto con los siguientes grupos de investigación:</p>
+      <div class="org-list">
+        <div class="org"><div class="org-dot"></div><p><strong>GEM</strong> — Grupo de Investigación en Energía y Materiales</p></div>
+        <div class="org"><div class="org-dot"></div><p><strong>ERMADES</strong> — Grupo de Investigación</p></div>
+        <div class="org"><div class="org-dot"></div><p><strong>Comité de Investigación – ESFI</strong>, Escuela de Física, UNJBG</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="foot-in">
+    <div class="foot-name">Mini-Simposio de Física · 2026</div>
+    <div class="foot-org">UNJBG · Facultad de Ciencias · Escuela de Física — GEM · ERMADES · Comité de Investigación – ESFI</div>
+    <div class="foot-mail"><a href="mailto:dnmt@unjbg.edu.pe">dnmt@unjbg.edu.pe</a></div>
+  </div>
+</footer>
+
+<script>
+const target = new Date('2026-09-09T15:00:00-05:00');
+function tick(){
+  const now=new Date(), diff=target-now;
+  if(diff<=0){
+    ['cd-d','cd-h','cd-m','cd-s'].forEach(id=>document.getElementById(id).textContent='00');
+    return;
+  }
+  const d=Math.floor(diff/86400000);
+  const h=Math.floor((diff%86400000)/3600000);
+  const m=Math.floor((diff%3600000)/60000);
+  const s=Math.floor((diff%60000)/1000);
+  document.getElementById('cd-d').textContent=String(d).padStart(2,'0');
+  document.getElementById('cd-h').textContent=String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent=String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
+}
+tick(); setInterval(tick,1000);
+</script>
+</body>
+</html>
