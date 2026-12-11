@@ -71,8 +71,7 @@ nav{
   border:1px solid var(--line-ac);border-radius:999px;
   padding:8px 20px;margin-bottom:32px;
 }
-.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.8s ease-in-out infinite;flex-shrink:0;}
-@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;}
 
 .hero-title{
   font-size:clamp(2.6rem,6.5vw,4.6rem);
@@ -94,17 +93,6 @@ nav{
   margin-top:24px;font-size:2rem;line-height:1;
 }
 .flag-row span{opacity:.92;}
-
-.countdown{
-  display:flex;justify-content:center;flex-wrap:wrap;
-  gap:14px;margin-top:44px;
-}
-.cd{
-  background:var(--panel);border:1px solid var(--line);border-radius:10px;
-  padding:20px 26px;min-width:96px;text-align:center;
-}
-.cd-n{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.9rem,4vw,2.8rem);font-weight:700;color:var(--accent);line-height:1;display:block;}
-.cd-l{margin-top:6px;font-size:0.85rem;font-weight:600;color:var(--ink-mut);}
 
 .hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:40px;}
 .btn-solid{
@@ -136,7 +124,89 @@ nav{
 .bg-alt{background:var(--bg-alt);}
 .sec-lbl{font-size:1rem;font-weight:700;color:var(--accent);margin-bottom:12px;}
 .sec-h{font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:700;line-height:1.15;margin-bottom:14px;}
-.sec-sub{font-size:1.08rem;font-weight:500;color:var(--ink-mut);max-width:62ch;margin-bottom:48px;}
+.sec-sub{font-size:1.08rem;font-weight:500;color:var(--ink-mut);max-width:62ch;margin-bottom:40px;}
+
+/* ── CERTIFICADOS ────────────────────────── */
+.cert-search-wrap{
+  position:relative;
+  max-width:540px;
+  margin-bottom:28px;
+}
+.cert-search{
+  width:100%;
+  background:var(--panel);
+  border:1px solid var(--line-ac);
+  border-radius:10px;
+  padding:16px 20px;
+  font-family:'Inter',sans-serif;
+  font-size:1rem;
+  color:var(--ink);
+  outline:none;
+  transition:border-color .2s, box-shadow .2s;
+}
+.cert-search::placeholder{color:var(--ink-mut);}
+.cert-search:focus{
+  border-color:var(--accent-hi);
+  box-shadow:0 0 0 3px rgba(230,168,60,0.15);
+}
+.cert-count{
+  font-size:0.9rem;
+  font-weight:600;
+  color:var(--ink-mut);
+  margin-bottom:16px;
+}
+.cert-list{
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  background:var(--panel);
+}
+.cert-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:18px 24px;
+  border-bottom:1px solid var(--line);
+  transition:background .15s;
+}
+.cert-row:last-child{border-bottom:none;}
+.cert-row:hover{background:rgba(255,255,255,0.03);}
+.cert-name{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:1.06rem;
+  font-weight:600;
+  color:var(--ink);
+}
+.cert-role{
+  font-size:0.85rem;
+  font-weight:500;
+  color:var(--ink-mut);
+}
+.cert-dl{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:0.9rem;
+  font-weight:700;
+  color:var(--accent);
+  border:1px solid var(--line-ac);
+  background:rgba(230,168,60,0.08);
+  padding:9px 18px;
+  border-radius:6px;
+  white-space:nowrap;
+  transition:background .18s, color .18s;
+}
+.cert-dl:hover{
+  background:var(--accent);
+  color:#1a1206;
+}
+.cert-empty{
+  padding:36px 24px;
+  text-align:center;
+  color:var(--ink-mut);
+  font-size:1rem;
+}
 
 /* ── PROGRAMA ────────────────────────────── */
 .prog{border:1px solid var(--line);border-radius:12px;overflow:hidden;}
@@ -214,6 +284,8 @@ footer{border-top:1px solid var(--line);}
   .speakers{grid-template-columns:1fr;}
   .hero-stats{gap:32px;}
   body{font-size:17px;}
+  .cert-row{flex-direction:column;align-items:flex-start;gap:12px;}
+  .cert-dl{width:100%;justify-content:center;}
 }
 </style>
 </head>
@@ -227,20 +299,21 @@ footer{border-top:1px solid var(--line);}
       <div class="brand-tag">UNJBG · 2026</div>
     </div>
     <div class="nav-links">
+      <a href="#certificados">Certificados</a>
       <a href="#programa">Programa</a>
       <a href="#ponentes">Ponentes</a>
-      <a href="#acceso">Acceso</a>
+      <a href="#acceso">Información</a>
     </div>
-    <a class="nav-btn" href="https://meet.google.com/mqb-fayy-scm?authuser=2" target="_blank" rel="noopener">Unirse</a>
+    <a class="nav-btn" href="#certificados">Certificados</a>
   </div>
 </nav>
 
 <!-- ═══ HERO ═══ -->
 <section id="hero">
-  <div class="eyebrow"><span class="dot"></span>9 de septiembre de 2026 · Virtual</div>
+  <div class="eyebrow"><span class="dot"></span>9 de septiembre de 2026 · Evento realizado</div>
 
   <h1 class="hero-title">Mini-Simposio de Física</h1>
-  <p class="hero-sub">Seis conferencias invitadas con investigadores de México, Chile, Brasil y España, transmitidas en vivo por Google Meet.</p>
+  <p class="hero-sub">Seis conferencias invitadas con investigadores de México, Chile, Brasil y España.</p>
   <p class="hero-orgs">GEM · ERMADES · Comité de Investigación – ESFI, UNJBG</p>
 
   <div class="flag-row">
@@ -251,15 +324,8 @@ footer{border-top:1px solid var(--line);}
     <span title="España">🇪🇸</span>
   </div>
 
-  <div class="countdown">
-    <div class="cd"><span class="cd-n" id="cd-d">--</span><span class="cd-l">Días</span></div>
-    <div class="cd"><span class="cd-n" id="cd-h">--</span><span class="cd-l">Horas</span></div>
-    <div class="cd"><span class="cd-n" id="cd-m">--</span><span class="cd-l">Minutos</span></div>
-    <div class="cd"><span class="cd-n" id="cd-s">--</span><span class="cd-l">Segundos</span></div>
-  </div>
-
   <div class="hero-btns">
-    <a class="btn-solid" href="https://meet.google.com/mqb-fayy-scm?authuser=2" target="_blank" rel="noopener">Unirse por Google Meet</a>
+    <a class="btn-solid" href="#certificados">Descargar certificados</a>
     <a class="btn-out" href="#programa">Ver programa</a>
   </div>
 
@@ -273,12 +339,34 @@ footer{border-top:1px solid var(--line);}
 
 <hr style="border:none;border-top:1px solid var(--line);">
 
+<!-- ═══ CERTIFICADOS ═══ -->
+<section id="certificados" class="bg-alt">
+<div class="sec">
+  <div class="sec-lbl">Descarga oficial</div>
+  <h2 class="sec-h">Certificados de Participación</h2>
+  <p class="sec-sub">Busca tu nombre completo o apellido en el filtro para descargar tu certificado en formato PDF.</p>
+
+  <div class="cert-search-wrap">
+    <input
+      type="text"
+      id="cert-input"
+      class="cert-search"
+      placeholder="Escribe tu nombre o apellido..."
+      aria-label="Buscar certificado por nombre"
+    >
+  </div>
+
+  <div class="cert-count" id="cert-count"></div>
+  <div class="cert-list" id="cert-list"></div>
+</div>
+</section>
+
 <!-- ═══ PROGRAMA ═══ -->
-<section id="programa" class="bg-alt">
+<section id="programa">
 <div class="sec">
   <div class="sec-lbl">9 de septiembre</div>
   <h2 class="sec-h">Programa</h2>
-  <p class="sec-sub">Hora de Perú (UTC-5). Todas las charlas son virtuales, por Google Meet.</p>
+  <p class="sec-sub">Hora de Perú (UTC-5). Todas las charlas fueron transmitidas por Google Meet.</p>
 
   <div class="prog">
     <div class="prog-row">
@@ -331,11 +419,11 @@ footer{border-top:1px solid var(--line);}
 </section>
 
 <!-- ═══ PONENTES ═══ -->
-<section id="ponentes">
+<section id="ponentes" class="bg-alt">
 <div class="sec">
   <div class="sec-lbl">Charlas invitadas</div>
   <h2 class="sec-h">Ponentes</h2>
-  <p class="sec-sub">Seis investigadores confirmados, de cuatro países.</p>
+  <p class="sec-sub">Seis investigadores invitados, de cuatro países.</p>
 
   <div class="speakers">
     <div class="spk">
@@ -379,7 +467,7 @@ footer{border-top:1px solid var(--line);}
 </section>
 
 <!-- ═══ ACCESO ═══ -->
-<section id="acceso" class="bg-alt">
+<section id="acceso">
 <div class="sec">
   <div class="sec-lbl">Información</div>
   <h2 class="sec-h">Acceso y organización</h2>
@@ -390,9 +478,8 @@ footer{border-top:1px solid var(--line);}
         <div class="ir"><span class="irk">Fecha</span><span class="irv">9 de septiembre de 2026</span></div>
         <div class="ir"><span class="irk">Horario</span><span class="irv">15:00 – 19:20 (hora de Perú, UTC-5)</span></div>
         <div class="ir"><span class="irk">Modalidad</span><span class="irv">Virtual</span></div>
-        <div class="ir"><span class="irk">Plataforma</span><span class="irv"><a href="https://meet.google.com/mqb-fayy-scm?authuser=2" target="_blank" rel="noopener">Unirse por Google Meet →</a></span></div>
         <div class="ir"><span class="irk">Consultas</span><span class="irv"><a href="mailto:dnmt@unjbg.edu.pe">dnmt@unjbg.edu.pe</a></span></div>
-        <div class="ir"><span class="irk">Certificado</span><span class="irv">Se envía por correo a quienes registren su asistencia durante el evento.</span></div>
+        <div class="ir"><span class="irk">Certificados</span><span class="irv"><a href="#certificados">Disponibles para descarga directa en esta página →</a></span></div>
       </div>
     </div>
     <div>
@@ -417,23 +504,111 @@ footer{border-top:1px solid var(--line);}
 </footer>
 
 <script>
-const target = new Date('2026-09-09T15:00:00-05:00');
-function tick(){
-  const now=new Date(), diff=target-now;
-  if(diff<=0){
-    ['cd-d','cd-h','cd-m','cd-s'].forEach(id=>document.getElementById(id).textContent='00');
+// ── LISTA DE CERTIFICADOS ──────────────────────────────────────────────────
+// Coloca tus archivos PDF dentro de la carpeta "certificados/" en tu repositorio.
+// Agrega aquí a cada participante con su nombre tal como debe verse y el nombre exacto de su archivo PDF.
+const certificados = [
+  { nombre: "Silvia Ines Flores Martínez", archivo: "Asistente_01.pdf", tipo: "Asistente" },
+  { nombre: "Lidia Narda Vilca Quispe", archivo: "Asistente_02.pdf", tipo: "Asistente" },
+  { nombre: "Luis Antony Apaza Arratia", archivo: "Asistente_03.pdf", tipo: "Asistente" },
+  { nombre: "Lilian Katerin Caceres Masco", archivo: "Asistente_04.pdf", tipo: "Asistente" },
+  { nombre: "Eduward Cristhian Mamani Quispe", archivo: "Asistente_05.pdf", tipo: "Asistente" },
+  { nombre: "Maritta Haydée Carazas Conde", archivo: "Asistente_06.pdf", tipo: "Asistente" },
+  { nombre: "Gabriela de Lourdes Fora Quispe", archivo: "Asistente_07.pdf", tipo: "Asistente" },
+  { nombre: "Armando Sebastian Reynoso Vargas", archivo: "Asistente_08.pdf", tipo: "Asistente" },
+  { nombre: "Rubén Leonardo Arana Chaucca", archivo: "Asistente_09.pdf", tipo: "Asistente" },
+  { nombre: "Rodrigo Brayan Cárdenas Salcedo", archivo: "Asistente_10.pdf", tipo: "Asistente" },
+  { nombre: "Victor José Ramirez Rivera", archivo: "Asistente_11.pdf", tipo: "Asistente" },
+  { nombre: "Janna Reyna Diana Zegarra Lima", archivo: "Asistente_12.pdf", tipo: "Asistente" },
+  { nombre: "Diego Angel Chipana Quispe", archivo: "Asistente_13.pdf", tipo: "Asistente" },
+  { nombre: "Josimar Cohaila", archivo: "Asistente_14.pdf", tipo: "Asistente" },
+  { nombre: "Yemile Quispe Choque", archivo: "Asistente_15.pdf", tipo: "Asistente" },
+  { nombre: "Miguel Angel Chambilla Mamani", archivo: "Asistente_16.pdf", tipo: "Asistente" },
+  { nombre: "Gustavo Moisés Aaron Mucho Amaranto", archivo: "Asistente_17.pdf", tipo: "Asistente" },
+  { nombre: "Juan Gregorio Aranda Paco", archivo: "Asistente_18.pdf", tipo: "Asistente" },
+  { nombre: "Norma Lussiana Astete Montes de Oca", archivo: "Asistente_19.pdf", tipo: "Asistente" },
+  { nombre: "Cinthia Heidy Aycachi Cruz", archivo: "Asistente_20.pdf", tipo: "Asistente" },
+  { nombre: "Darwin Rodrigo Quispe Apaza", archivo: "Asistente_21.pdf", tipo: "Asistente" },
+  { nombre: "Estefani María Mamani Cachi", archivo: "Asistente_22.pdf", tipo: "Asistente" },
+  { nombre: "Aratxa Candia Ninaja", archivo: "Asistente_23.pdf", tipo: "Asistente" },
+  { nombre: "Johann Yerik Gonzales Fernández", archivo: "Asistente_24.pdf", tipo: "Asistente" },
+  { nombre: "Richard Felipe Huarino Lanchipa", archivo: "Asistente_25.pdf", tipo: "Asistente" },
+  { nombre: "Cristian Amusquivar Coaquira", archivo: "Asistente_26.pdf", tipo: "Asistente" },
+  { nombre: "Brissa Yamile Huacani Sangama", archivo: "Asistente_27.pdf", tipo: "Asistente" },
+  { nombre: "Jorge Armando Choque Chacolla", archivo: "Asistente_28.pdf", tipo: "Asistente" },
+  { nombre: "Elisban Juani Sacari Sacari", archivo: "Asistente_29.pdf", tipo: "Asistente" },
+  { nombre: "Antony Joseph Mamani Mendoza", archivo: "Asistente_30.pdf", tipo: "Asistente" },
+  { nombre: "William Luis cueva castillo", archivo: "Asistente_31.pdf", tipo: "Asistente" },
+  { nombre: "Alessandro De La Gala Contreras", archivo: "Asistente_32.pdf", tipo: "Asistente" },
+  { nombre: "Daniel Aron Aquino Sanchez", archivo: "Asistente_33.pdf", tipo: "Asistente" },
+  { nombre: "Alex Fernando Quispe Caballero", archivo: "Asistente_34.pdf", tipo: "Asistente" },
+  { nombre: "Antuane Alondra Aguilar Alvarado", archivo: "Asistente_35.pdf", tipo: "Asistente" },
+  { nombre: "Nadit Nelly Paredes Choque", archivo: "Asistente_36.pdf", tipo: "Asistente" },
+  { nombre: "Eduardo Rodriguez Delgado", archivo: "Asistente_37.pdf", tipo: "Asistente" },
+  { nombre: "Jhojan Villena Alavia", archivo: "Asistente_38.pdf", tipo: "Asistente" },
+  { nombre: "Soledad Gina Menendez Velarde", archivo: "Asistente_39.pdf", tipo: "Asistente" },
+  { nombre: "Fredy Filomeno Avendaño Joaquín", archivo: "Asistente_40.pdf", tipo: "Asistente" },
+  { nombre: "Dr. Efracio Mamani Flores", archivo: "Organizador_01.pdf", tipo: "Organizador" },
+  { nombre: "Dr. Hugo Alfredo Torres Muro", archivo: "Organizador_02.pdf", tipo: "Organizador" },
+  { nombre: "Dr. Carlos Armando Polo Bravo", archivo: "Organizador_03.pdf", tipo: "Organizador" },
+  { nombre: "Dra. Lidia Narda Vilca Quispe", archivo: "Organizador_04.pdf", tipo: "Organizador" },
+  { nombre: "Mgr. Lorenzo Rebaza Enríquez", archivo: "Organizador_05.pdf", tipo: "Organizador" },
+  { nombre: "Dr. Jesús Natividad Agreda Paredes", archivo: "Organizador_06.pdf", tipo: "Organizador" },
+  { nombre: "Dr. Rafael Nery Liñán Abanto", archivo: "Organizador_07.pdf", tipo: "Organizador" },
+  { nombre: "Mgr. Nadit Nelly Paredes Choque", archivo: "Organizador_08.pdf", tipo: "Organizador" },
+  { nombre: "Alex F. Quispe Caballero", archivo: "Organizador_09.pdf", tipo: "Organizador" },
+  { nombre: "Renzo Alave Segura", archivo: "Organizador_10.pdf", tipo: "Organizador" },
+  { nombre: "Dr. Henry Edgardo Nina Mendoza", archivo: "Organizador_11.pdf", tipo: "Organizador" },
+  { nombre: "Dr. Jesus A. Chacaltana García", archivo: "Organizador_12.pdf", tipo: "Organizador" },
+  { nombre: "Dr. Eduardo Rodriguez Delgado", archivo: "Organizador_13.pdf", tipo: "Organizador" },
+  { nombre: "Mgr. Jorge A. Choque Chacolla", archivo: "Organizador_14.pdf", tipo: "Organizador" },
+  { nombre: "Bach. Saint B. Cruz Cusacani", archivo: "Organizador_15.pdf", tipo: "Organizador" },
+  { nombre: "Joaquin Daniel Sifuentes Rivera", archivo: "Organizador_16.pdf", tipo: "Organizador" },
+  { nombre: "Daniel Aquino Aquino Sánchez", archivo: "Organizador_17.pdf", tipo: "Organizador" },
+  { nombre: "Yemile G. Quispe Choque", archivo: "Organizador_18.pdf", tipo: "Organizador" },
+  { nombre: "Bach. Dayana Patricia Rojas Alave", archivo: "Organizador_19.pdf", tipo: "Organizador" },
+  { nombre: "Msc. Andrés Guerrero Farro", archivo: "Organizador_20.pdf", tipo: "Organizador" },
+  { nombre: "Abel Mathias Chura Palomino", archivo: "Organizador_21.pdf", tipo: "Organizador" }
+];
+
+const listEl = document.getElementById('cert-list');
+const countEl = document.getElementById('cert-count');
+const inputEl = document.getElementById('cert-input');
+
+function normalizar(texto) {
+  return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+function renderCertificados(filtro = "") {
+  const q = normalizar(filtro.trim());
+  const filtrados = certificados
+    .filter(c => normalizar(c.nombre).includes(q))
+    .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+
+  countEl.textContent = filtrados.length === 1
+    ? "1 certificado encontrado"
+    : `${filtrados.length} certificados encontrados`;
+
+  if (filtrados.length === 0) {
+    listEl.innerHTML = `<div class="cert-empty">No se encontraron certificados con "${filtro}". Verifica la ortografía o escribe solo un apellido.</div>`;
     return;
   }
-  const d=Math.floor(diff/86400000);
-  const h=Math.floor((diff%86400000)/3600000);
-  const m=Math.floor((diff%3600000)/60000);
-  const s=Math.floor((diff%60000)/1000);
-  document.getElementById('cd-d').textContent=String(d).padStart(2,'0');
-  document.getElementById('cd-h').textContent=String(h).padStart(2,'0');
-  document.getElementById('cd-m').textContent=String(m).padStart(2,'0');
-  document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
+
+  listEl.innerHTML = filtrados.map(c => `
+    <div class="cert-row">
+      <div>
+        <div class="cert-name">${c.nombre}</div>
+        <div class="cert-role">${c.tipo || 'Participante'}</div>
+      </div>
+      <a class="cert-dl" href="certificados/${encodeURIComponent(c.archivo)}" download="${c.archivo}" target="_blank" rel="noopener">
+        Descargar PDF ↓
+      </a>
+    </div>
+  `).join('');
 }
-tick(); setInterval(tick,1000);
+
+inputEl.addEventListener('input', (e) => renderCertificados(e.target.value));
+renderCertificados();
 </script>
 </body>
 </html>
